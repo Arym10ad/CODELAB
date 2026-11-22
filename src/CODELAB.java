@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Random;
 
@@ -7,6 +8,28 @@ public class CODELAB {
         int vidaHeroe = 100;
         int potion = 2;
         final int DAÑO_ESPADA = 25;
+
+        //DECLARO INVENTARIO INICIAL DEL HÉROE
+        //String[] inventarioInicial = {"Poción de curación", "Poción de curación", "Espada", "escudo"};
+        String[] inventarioInicial = new String[4];
+        inventarioInicial[0] = "Poción de curación";
+        inventarioInicial[1] = "Poción de curación";
+        inventarioInicial[2] = "Espada";
+        inventarioInicial[3] = "Escudo";
+
+        //DECLARO INVENTARIO DEL HÉROE
+        ArrayList<String> inventario = new ArrayList<>();
+        for(int i = 0; i < inventarioInicial.length; i++) {
+            inventario.add(inventarioInicial[i]);
+        }
+
+        //DECLARO EL LOOT DE LOS ENEMIGOS
+        String[] loot = new String[3];
+        loot[0] = "Poción de curación";
+        loot[1] = "Anillo de defensa";
+        loot[2] = "Anillo de ataque";
+
+
 
         //VALORES DE LOS ENEMIGOS
         //====TRASGO====
@@ -24,7 +47,18 @@ public class CODELAB {
         //IMPRIMO DATOS PJ
         System.out.println("¡Bienvenido, " + nombreHeroe + "!");
         System.out.println("Vida: " + vidaHeroe);
-        System.out.println("Pociones: " + potion);
+
+        //IMPRIMO INVENTARIO DEL HÉROE
+        System.out.println("·· INVENTARIO ··");
+
+        //FOR EACH
+        //for(String Item : inventarioInicial) {
+        //  system.out.println(item);
+
+        //FOR TRADICIONAL
+        for(int i = 0; i < inventarioInicial.length; i++) {
+            System.out.println(inventarioInicial[i]);
+        }
 
         //DECLARO RANDOM
         Random random = new Random();
