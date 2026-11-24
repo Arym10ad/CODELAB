@@ -62,6 +62,19 @@ public class CODELAB {
 
         //DECLARO RANDOM
         Random random = new Random();
+        //DECLARO ARRAY DE PROBABILIDADES
+        int[] probabilidadLoot = new int[3];
+        probabilidadLoot[0] = 50;
+        probabilidadLoot[1] = 75;
+        probabilidadLoot[2] = 100;
+
+        //DECLARO SELECCION DE LOOT AL AZAR
+        int lootChance = random.nextInt(100) + 1;
+        for(int i = 0; i < probabilidadLoot.length; i++) {
+            if(probabilidadLoot[i] => lootChance) {
+                System.out.println(loot[i]);
+            }
+        }
 
         //CONTADOR ENEMIGOS SUPERADOS
         int enemigosSuperados = 0;
