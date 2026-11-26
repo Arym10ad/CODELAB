@@ -29,6 +29,13 @@ public class CODELAB {
         loot[1] = "Anillo de defensa";
         loot[2] = "Anillo de ataque";
 
+        //DECLARO RANDOM
+        Random random = new Random();
+        //DECLARO ARRAY DE PROBABILIDADES
+        int[] probabilidadLoot = new int[3];
+        probabilidadLoot[0] = 50;
+        probabilidadLoot[1] = 75;
+        probabilidadLoot[2] = 100;
 
 
         //VALORES DE LOS ENEMIGOS
@@ -60,21 +67,6 @@ public class CODELAB {
             System.out.println(inventarioInicial[i]);
         }
 
-        //DECLARO RANDOM
-        Random random = new Random();
-        //DECLARO ARRAY DE PROBABILIDADES
-        int[] probabilidadLoot = new int[3];
-        probabilidadLoot[0] = 50;
-        probabilidadLoot[1] = 75;
-        probabilidadLoot[2] = 100;
-
-        //DECLARO SELECCION DE LOOT AL AZAR
-        int lootChance = random.nextInt(100) + 1;
-        for(int i = 0; i < probabilidadLoot.length; i++) {
-            if(probabilidadLoot[i] => lootChance) {
-                System.out.println(loot[i]);
-            }
-        }
 
         //CONTADOR ENEMIGOS SUPERADOS
         int enemigosSuperados = 0;
@@ -119,6 +111,22 @@ public class CODELAB {
                 } else {
                     System.out.println("El " + nombreEnemigo + " ha sido derrotado");
                     enemigosSuperados++;
+                    //DECLARO SELECCIÓN DE LOOT AL AZAR
+                    int lootChance = random.nextInt(100) + 1;
+                    for(int i = 0; i < probabilidadLoot.length; i++) {
+                        if(probabilidadLoot[i] >= lootChance) {
+                            inventario.add(loot[i]);
+                            if(loot[i].equals("Poción de curación")){
+                                potion++;
+                            }
+                            System.out.println(loot[i]);
+                            System.out.println("===INVENTARIO===");
+                            for(String item : inventario){
+                                System.out.println(item);
+                            }
+                            break;
+                        }
+                    }
                 }
             }
 

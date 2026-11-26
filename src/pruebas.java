@@ -30,12 +30,19 @@ public class pruebas {
         probabilidadLoot[1] = 75;
         probabilidadLoot[2] = 100;
 
+        //ARRAY LOOT
+        String[] lootRewards = new String[3];
+        lootRewards[0] = "Poción de curación";
+        lootRewards[1] = "Anillo de defensa";
+        lootRewards[2] = "Anillo de ataque";
+
+
         int lootChance = random.nextInt(100) + 1;
         System.out.println(lootChance);
 
         for(int i = 0; i < probabilidadLoot.length; i++){
             if(probabilidadLoot[i] >= lootChance) {
-                System.out.println(probabilidadLoot[i]);
+                System.out.println(lootRewards[i]);
                 break;
             }
         }
