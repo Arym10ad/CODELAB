@@ -6,8 +6,9 @@ public class CODELAB {
     public static void main(String[] args) {
         //DECLARO DATOS HEROE
         int vidaHeroe = 100;
-        int potion = 2;
+        int curacionPocion = 50;
         final int DAÑO_ESPADA = 25;
+        boolean seHaRetirado = false;
 
         //DECLARO INVENTARIO INICIAL DEL HÉROE
         //String[] inventarioInicial = {"Poción de curación", "Poción de curación", "Espada", "escudo"};
@@ -72,7 +73,7 @@ public class CODELAB {
         int enemigosSuperados = 0;
 
         //INICIALIZO EL BUCLE
-        while(vidaHeroe > 0) {
+        while(vidaHeroe > 0 && !seHaRetirado) {
 
             //AÑADO DIVERSOS TIPOS DE ENEMIGO + CALCULO DEL DAÑO
             int tipoEnemigo = random.nextInt(2) + 1;
@@ -117,7 +118,6 @@ public class CODELAB {
                         if(probabilidadLoot[i] >= lootChance) {
                             inventario.add(loot[i]);
                             if(loot[i].equals("Poción de curación")){
-                                potion++;
                             }
                             System.out.println(loot[i]);
                             System.out.println("===INVENTARIO===");
@@ -129,28 +129,39 @@ public class CODELAB {
                     }
                 }
             }
-
-            //COMPROBACION DE HP + USO DE POCIONES PARA LA CURA
-            System.out.println("Vida: " + vidaHeroe);
-            System.out.println("Pociones: " + potion);
-
-            if(vidaHeroe >= 1 && vidaHeroe <= 19) {
-                System.out.println("¡Vida critica!");
-                if(potion > 0) {
-                    potion--;
-                    vidaHeroe = 50;
-                    System.out.println("Has usado una pocion!");
-                    System.out.println("vida: " + vidaHeroe);
-                    System.out.println("Pociones: " + potion);
-                } else {
-                    System.out.println("No te quedan Pociones");
-                }
-            } else if(vidaHeroe <= 0) {
+            if(vidaHeroe <= 0) {
                 System.out.println("has sido derrotado...");
                 System.out.println("GAME OVER");
+                System.out.println("ENEMIGOS SUPERADOS: " + enemigosSuperados);
+            } else {
+                //DECLARO MENÚ OPCIONES FINAL DE BATALLA
+                System.out.println("=== OPCIONES DISPONIBLES ===");
+                System.out.println("1) RETIRARSE DE LA AVENTURA");
+                System.out.println("2) CONTINUAR SIN USAR POCIÓN");
+                System.out.println("3) USAR POCIÓN DE CURACIÓN Y SEGUIR");
+                int option = scan.nextInt();
+                switch(option) {
+                    case 1:
+                        System.out.println("Has decidido terminar tu aventura!");
+                        System.out.println("Enemigos derrotados: " + enemigosSuperados);
+                        seHaRetirado = true;
+                        break;
+                    case 2:
+                        System.out.println("Has decidido continuar sin usar Poción de curación");
+                        break;
+                    case 3:
+                        if(inventario.contains("Poción de curación")) {
+                            inventario.remove("Poción de curación");
+                            vidaHeroe = Math.min(100, vidaHeroe + curacionPocion);
+                            System.out.println("Has usado - Poción de curación - para restaurar vida!");
+                            System.out.println("VIDA: " + vidaHeroe);
+                        } else {
+                            System.out.println("No te quedan Pociones de curación disponibles...");
+                        }
+                        break;
+                }
             }
         }
-        System.out.println("ENEMIGOS SUPERADOS: " + enemigosSuperados);
         scan.close();
     }
 }
